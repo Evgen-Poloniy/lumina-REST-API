@@ -1,0 +1,8 @@
+~
+__pycache__
+
+.env
+config.yaml
+
+.git/
+.vscode/

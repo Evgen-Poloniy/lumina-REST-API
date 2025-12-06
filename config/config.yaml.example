@@ -1,0 +1,14 @@
+# Rename this config to config.yaml
+
+server:
+  log_level: "info"
+  reload: false
+  timeout_graceful_shutdown: 5
+
+model:
+  device: 0
+  model_name: "LLM name"
+
+database:
+  db_name: # "sqlite3"
+  db_path: # "../db/sqlite3/data.db"

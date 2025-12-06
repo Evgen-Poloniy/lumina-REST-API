@@ -1,0 +1,4 @@
+# Path to config.yaml
+CONFIG_PATH = "API_LLM_CONFIG_PATH"
+HOST = "API_LLM_HOST"
+PORT = "API_LLM_PORT"
