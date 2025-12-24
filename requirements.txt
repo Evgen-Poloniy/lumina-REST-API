@@ -1,0 +1,7 @@
+torch
+transformers
+uvicorn
+loguru
+fastapi
+pydantic
+tqdm
