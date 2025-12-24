@@ -24,7 +24,7 @@ class Repository(ABC):
     def check_record(self, answer_uuid: str) -> Error:
         pass
 
-    # Close database connection  
+    # Close database connection
     @abstractmethod
     def close(self):
         pass

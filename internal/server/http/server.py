@@ -15,17 +15,17 @@ class Server:
         self.handler = handler
         self.handler.init_routes()
         self.db_is_on = conf.database_conf.db_is_on
-            
+
     # Launch http server
     def run(self):
         logger.info(f"server is starting on {self.host}:{self.port}")
 
         uvicorn.run(
-            self.app, 
-            host=self.host, 
-            port=self.port, 
-            reload=self.reload, 
-            log_level=self.log_level, 
+            self.app,
+            host=self.host,
+            port=self.port,
+            reload=self.reload,
+            log_level=self.log_level,
             timeout_graceful_shutdown=self.timeout_graceful_shutdown,
         )
 

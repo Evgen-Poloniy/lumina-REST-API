@@ -39,4 +39,3 @@ class Model:
 
         except Exception as e:
             return Error(f"Unknown error: {e}")
-

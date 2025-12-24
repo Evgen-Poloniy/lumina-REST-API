@@ -28,7 +28,7 @@ class Service:
         if error.err:
             logError(req, "async request to LLM", 500, error.msg)
             return
-        
+
         logEvent(req, "async request to LLM", 200)
 
     # Get answer by answer_uuid
@@ -38,10 +38,10 @@ class Service:
     # Check connection with database
     def check_health(self) -> tuple[Error, Error]:
         if self.db_is_on:
-            return self.model.check_health(), self.repository.ping() 
+            return self.model.check_health(), self.repository.ping()
         else:
             return self.model.check_health(), Error("database is disabled")
-        
+
     # Check record in database by answer_uuid
     def check_record(self, answer_uuid: str) -> Error:
         return self.repository.check_record(answer_uuid)

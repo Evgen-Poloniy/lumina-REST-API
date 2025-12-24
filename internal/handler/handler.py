@@ -45,12 +45,12 @@ class Handler:
             else:
                 repos_status = "disabled"
                 repos_details = "database is disabled"
-        
+
         if status_code != 200:
             status = "service is not available"
-        
+
         content={
-            "status_code": status_code,  
+            "status_code": status_code,
             "status": status,
             "components": {
                 "model": {
@@ -62,7 +62,7 @@ class Handler:
                     "details": repos_details
                 }
             },
-            "timestamp": str(datetime.now().isoformat(timespec='seconds')) 
+            "timestamp": str(datetime.now().isoformat(timespec='seconds'))
         }
 
         logEvent(req, "check health of LLM and database", status_code)
@@ -81,7 +81,7 @@ class Handler:
             status_code = 500
             logError(req, "request to LLM", status_code, error.msg)
             return json_err_resp(status_code, error.msg)
-        
+
         content={
             "answer": result["answer"],
         }
@@ -95,19 +95,19 @@ class Handler:
             message = "service is not available"
             logError(req, "async request to LLM", 503, message)
             return json_err_resp(503, message)
-        
+
         if reqData.answer_uuid == "":
             status_code = 400
             message = "missing value of field 'answer_uuid'"
             logError(req, "async request to LLM", status_code, message)
             return json_err_resp(status_code, message)
-        
+
         if reqData.question == "":
             status_code = 400
             message = "missing value of field 'question'"
             logError(req, "async request to LLM", status_code, message)
             return json_err_resp(status_code, message)
-        
+
         error = self.service.check_record(reqData.answer_uuid)
         if error.err:
             content={
@@ -129,7 +129,7 @@ class Handler:
         status_code = 202
         logEvent(req, "async request to LLM", status_code)
         return json_data_resp(content, status_code)
-    
+
 
     async def get_answer(self, answer_uuid: str, req: Request):
         if not self.db_is_on:
@@ -149,13 +149,13 @@ class Handler:
             status_code = 500
             logError(req, "get answer from database", status_code, error.msg)
             return json_err_resp(status_code, error.msg)
-        
+
         if answer == "":
             status_code = 404
             message = f"record with answer_uuid: {answer_uuid} not found"
             logError(req, "get answer from database", status_code, message)
             return json_err_resp(status_code, message)
-        
+
         content={
             "answer_uuid": answer_uuid,
             "answer": answer

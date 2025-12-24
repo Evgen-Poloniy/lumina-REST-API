@@ -15,7 +15,7 @@ class SQLite3:
                 error = "Database file is missing"
                 logger.error(error)
                 sys.exit(1)
-            
+
             self.conn = sqlite3.connect(database=conf.db_path)
             self.cursor = self.conn.cursor()
 

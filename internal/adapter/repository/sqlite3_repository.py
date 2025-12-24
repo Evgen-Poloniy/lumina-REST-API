@@ -32,23 +32,23 @@ class SQLite3Repository(Repository):
     def ping(self) -> Error:
         if not os.path.exists(self.conf.db_path):
             return Error("Database file is missing")
-        
+
         try:
             conn = sqlite3.connect(database=self.conf.db_path)
             conn.close()
             return Error()
-        
+
         except sqlite3.Error as e:
             return Error(f"Connection error: {e}")
         except Exception as e:
             return Error(f"Unknown error: {e}")
 
-    # Get answer from database 
+    # Get answer from database
     def get_answer_db(self, answer_uuid: str) -> tuple[str, Error]:
         try:
             self.cursor.execute("""
                 SELECT answer FROM answers
-                WHERE answer_uuid = ?      
+                WHERE answer_uuid = ?
             """, (answer_uuid,))
 
             row = self.cursor.fetchone()
@@ -62,7 +62,7 @@ class SQLite3Repository(Repository):
             return "", Error(f"Record with answer_uuid: {answer_uuid} already exist")
         except sqlite3.Error as e:
             return "", Error(f"Unknown error: {e}")
-        
+
     # Check record in database by answer_uuid
     def check_record(self, answer_uuid: str) -> Error:
         try:
@@ -79,6 +79,6 @@ class SQLite3Repository(Repository):
         except sqlite3.Error as e:
             return Error(f"Unknown error: {e}")
 
-    # Close database connection  
+    # Close database connection
     def close(self):
         self.conn.close()
