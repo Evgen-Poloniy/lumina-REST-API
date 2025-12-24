@@ -1,5 +1,5 @@
 # API LLM
- 
+
 This project is using **FastAPI** with support for asynchronous processing.
 
 ## Required
@@ -9,10 +9,10 @@ Version:
 
 ## Overview
 
-The service provides an HTTP API that allows you to:  
-- Check the API status  
-- Send synchronous requests to the LLM  
-- Send asynchronous requests for background processing  
+The service provides an HTTP API that allows you to:
+- Check the API status
+- Send synchronous requests to the LLM
+- Send asynchronous requests for background processing
 - Get answer from database, if is used asynchronous requests for LLM (database in API Gateway and API LLM must be connected)
 
 ## API Endpoints
