@@ -1,6 +1,6 @@
 FROM python:3.14-slim
 
-WORKDIR /lumina-REST-API
+WORKDIR /lumina-rest-api
 
 COPY requirements.txt ./
 RUN python -m pip install --no-cache-dir -r requirements.txt

@@ -120,7 +120,7 @@ make build-image
 2) Run container
 ```bash
 docker run --name lumina-rest-api \
-  -v "$PWD/config:/lumina-platform/config" \
+  -v "$PWD/config:/lumina-rest-api/config" \
   --env-file config/.env \
   -p 8080:8080 \
   lumina-rest-api-image
