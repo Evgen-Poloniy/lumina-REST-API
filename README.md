@@ -82,9 +82,9 @@ source config/.env
 > or input env manually
 
 ```bash
-export API_LLM_CONFIG_PATH="config/config.yaml" \
-  export API_LLM_HOST="localhost" \
-  export API_LLM_PORT="3505" \
+export LUMINA_REST_API_CONFIG_PATH="config/config.yaml" \
+  export LUMINA_REST_API_HOST="localhost" \
+  export LUMINA_REST_API_PORT="3505" \
 ```
 
 3) Run Lumina REST API:
