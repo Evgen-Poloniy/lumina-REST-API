@@ -14,7 +14,7 @@ def get_repository(conf: Config) -> Repository | None:
     try:
         if db_name == "sqlite3":
             db = SQLite3(config)
-            return SQLite3Repository(conf=config, conn=db.conn)
+            return SQLite3Repository(conn=db.conn, conf=config)
         elif db_name is None:
             config.db_is_on = False
             return None

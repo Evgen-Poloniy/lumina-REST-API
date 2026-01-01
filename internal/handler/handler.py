@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Request
 from datetime import datetime
+import asyncio
 
 from internal.config.config import Config
 from internal.service.service import Service
@@ -32,15 +33,15 @@ class Handler:
         repos_status = "available"
         repos_details = "database is available"
 
-        if model_error.err:
+        if model_error:
             model_status = "unavailable"
-            model_details = model_error.msg
+            model_details = model_error
             status_code = 503
 
-        if repos_error.err:
+        if repos_error:
             if self.db_is_on:
                 repos_status = "unavailable"
-                repos_details = repos_error.msg
+                repos_details = repos_error
                 status_code = 503
             else:
                 repos_status = "disabled"
@@ -77,10 +78,10 @@ class Handler:
             return json_err_resp(status_code, message)
 
         result, error = self.service.get_answer(reqData.question)
-        if error.err:
+        if error:
             status_code = 500
-            logError(req, "request to LLM", status_code, error.msg)
-            return json_err_resp(status_code, error.msg)
+            logError(req, "request to LLM", status_code, error)
+            return json_err_resp(status_code, error)
 
         content={
             "answer": result["answer"],
@@ -109,17 +110,27 @@ class Handler:
             return json_err_resp(status_code, message)
 
         error = self.service.check_record(reqData.answer_uuid)
-        if error.err:
+        if error:
             content={
                 "answer_uuid": reqData.answer_uuid,
                 "status": "cancelled",
-                "error": error.msg
+                "error": error
             }
             status_code = 409
-            logError(req, "async request to LLM", status_code, error.msg)
-            return json_err_resp(status_code, error.msg)
+            logError(req, "async request to LLM", status_code, error)
+            return json_err_resp(status_code, error)
 
-        await self.service.get_async_answer(answer_uuid=reqData.answer_uuid, question=reqData.question, req=req)
+        async def background_task():
+            error = await self.service.get_async_answer(
+                answer_uuid=reqData.answer_uuid,
+                question=reqData.question
+            )
+            if error:
+                logError(req, "async request to LLM", 500, error)
+            else:
+                logEvent(req, "async request to LLM", 200)
+
+        asyncio.create_task(background_task())
 
         content={
             "answer_uuid": reqData.answer_uuid,
@@ -145,10 +156,10 @@ class Handler:
             return json_err_resp(status_code, message)
 
         answer, error = self.service.get_answer_db(answer_uuid=answer_uuid)
-        if error.err:
+        if error:
             status_code = 500
-            logError(req, "get answer from database", status_code, error.msg)
-            return json_err_resp(status_code, error.msg)
+            logError(req, "get answer from database", status_code, error)
+            return json_err_resp(status_code, error)
 
         if answer == "":
             status_code = 404

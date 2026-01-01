@@ -2,12 +2,12 @@ import os
 import sqlite3
 
 from internal.adapter.repository.repository import Repository
-from internal.dto.error import Error
 from internal.config.config import DatabaseConfig
+from internal.dto.error import Error
 
 # SQLite3 adapter
 class SQLite3Repository(Repository):
-    def __init__(self, conf: DatabaseConfig, conn: sqlite3.Connection):
+    def __init__(self, conn: sqlite3.Connection, conf: DatabaseConfig):
         self.conn = conn
         self.cursor = self.conn.cursor()
         self.conf = conf
@@ -21,27 +21,27 @@ class SQLite3Repository(Repository):
             """, (answer_uuid, answer["answer"], answer["score"], answer["start"], answer["end"]))
             self.conn.commit()
 
-            return Error()
+            return None
 
         except sqlite3.IntegrityError:
-            return Error(f"Record with answer_uuid: {answer_uuid} already exist")
+            return f"Record with answer_uuid: {answer_uuid} already exist"
         except sqlite3.Error as e:
-            return Error(f"Unknown error: {e}")
+            return f"Unknown error: {e}"
 
     # Check connection with database
     def ping(self) -> Error:
         if not os.path.exists(self.conf.db_path):
-            return Error("Database file is missing")
+            return "Database file is missing"
 
         try:
             conn = sqlite3.connect(database=self.conf.db_path)
             conn.close()
-            return Error()
+            return None
 
         except sqlite3.Error as e:
-            return Error(f"Connection error: {e}")
+            return f"Connection error: {e}"
         except Exception as e:
-            return Error(f"Unknown error: {e}")
+            return f"Unknown error: {e}"
 
     # Get answer from database
     def get_answer_db(self, answer_uuid: str) -> tuple[str, Error]:
@@ -54,14 +54,14 @@ class SQLite3Repository(Repository):
             row = self.cursor.fetchone()
 
             if row is None:
-                return "", Error()
+                return "", None
 
-            return row[0], Error()
+            return row[0], None
 
         except sqlite3.IntegrityError:
-            return "", Error(f"Record with answer_uuid: {answer_uuid} already exist")
+            return "", f"Record with answer_uuid: {answer_uuid} already exist"
         except sqlite3.Error as e:
-            return "", Error(f"Unknown error: {e}")
+            return "", f"Unknown error: {e}"
 
     # Check record in database by answer_uuid
     def check_record(self, answer_uuid: str) -> Error:
@@ -73,11 +73,11 @@ class SQLite3Repository(Repository):
             row = self.cursor.fetchone()
 
             if row is None:
-                return Error()
+                return None
             else:
-                return Error(f"Record with answer_uuid: {answer_uuid} already exist")
+                return f"Record with answer_uuid: {answer_uuid} already exist"
         except sqlite3.Error as e:
-            return Error(f"Unknown error: {e}")
+            return f"Unknown error: {e}"
 
     # Close database connection
     def close(self):

@@ -18,7 +18,7 @@ class Server:
 
     # Launch http server
     def run(self):
-        logger.info(f"server is starting on {self.host}:{self.port}")
+        logger.info(f"Server is starting on {self.host}:{self.port}")
 
         uvicorn.run(
             self.app,
@@ -31,4 +31,4 @@ class Server:
 
         if self.db_is_on:
             self.handler.service.repository.close
-            logger.info("database connection has closed")
+            logger.info("Database connection has closed")
