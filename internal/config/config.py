@@ -13,6 +13,9 @@ class ServerConfig(BaseModel):
 class ModelConfig(BaseModel):
     device: int = None
     model_name: str = None
+    model_type: str = "generative"
+    context_name: Optional[str] = None
+    context_path: Optional[str] = None
 
 class DatabaseConfig(BaseModel):
     db_name: Optional[str] = None
