@@ -11,10 +11,9 @@ class SQLite3:
         logger.info("Connection with database SQLite3")
 
         try:
-            if not os.path.exists(conf.db_path):
-                error = "Database file is missing"
-                logger.error(error)
-                sys.exit(1)
+            folder = os.path.dirname(conf.db_path)
+            if folder and not os.path.exists(folder):
+                os.makedirs(folder, exist_ok=True)
 
             self.conn = sqlite3.connect(database=conf.db_path)
             self.cursor = self.conn.cursor()
