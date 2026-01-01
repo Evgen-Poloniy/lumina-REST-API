@@ -8,6 +8,9 @@ server:
 model:
   device: 0
   model_name: "LLM name"
+  model_type: "generative" # generative, contextual
+  context_name: # "localstorage"
+  context_path: # "data/context.txt"
 
 database:
   db_name: # "sqlite3"
