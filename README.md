@@ -56,6 +56,12 @@ curl -X POST http://localhost:8080/async_requests/make_async_request \
 curl -X POST http://localhost:8080/async_requests/get_answer/"answer_uuid"
 ```
 
+## LLM configuration
+
+1) Choose type of model (contextual or generative) at config/config.yaml file
+
+2) Context storage type and path configuration is required when a contextual model is used
+
 ## Deploy Lumina REST API
 
 ### Deploy Lumina REST API without Docker container:
