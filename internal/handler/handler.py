@@ -113,12 +113,11 @@ class Handler:
         if error:
             content={
                 "answer_uuid": reqData.answer_uuid,
-                "status": "cancelled",
-                "error": error
+                "status": f"cancelled: {error}",
             }
             status_code = 409
             logError(req, "async request to LLM", status_code, error)
-            return json_err_resp(status_code, error)
+            return json_data_resp(content, status_code)
 
         async def background_task():
             error = await self.service.get_async_answer(
