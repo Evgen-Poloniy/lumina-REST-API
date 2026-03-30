@@ -71,8 +71,8 @@ class APIKeyMiddleware(BaseHTTPMiddleware):
         token = parts[1]
 
         if token != self.api_key:
-            status_code = status.HTTP_403_FORBIDDEN
-            code = 'FORBIDDEN'
+            status_code = status.HTTP_401_UNAUTHORIZED
+            code = 'UNAUTHORIZED'
             message = 'Invalid API key'
 
             logger.warning({
@@ -85,7 +85,7 @@ class APIKeyMiddleware(BaseHTTPMiddleware):
             })
 
             return error_response(
-                status.HTTP_403_FORBIDDEN,
+                status.HTTP_401_UNAUTHORIZED,
                 code,
                 message
             )
