@@ -1,0 +1,6 @@
+torch
+transformers
+loguru
+fastapi
+pydantic
+tqdm
