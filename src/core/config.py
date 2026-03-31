@@ -13,6 +13,8 @@ class ServerConfig(BaseModel):
 class LLMConfig(BaseModel):
     device: int = 0
     model: str
+
+class StorageConfig(BaseModel):
     context: str
 
 class APIConfig(BaseSettings):
@@ -21,7 +23,8 @@ class APIConfig(BaseSettings):
 class Config(BaseSettings):
     logger_config: LoggerConfig = Field(alias="logger")
     server_config: ServerConfig = Field(alias="server")
-    llm_config: LLMConfig = Field(alias="llm_model")
+    llm_config: LLMConfig = Field(alias="llm")
+    storage_config: StorageConfig = Field(alias="storage")
     api_key: str
 
     @classmethod
