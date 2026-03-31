@@ -13,14 +13,12 @@ class LoggingMiddleware(BaseHTTPMiddleware):
         response = await call_next(request)
 
         if response.status_code < 400:
-            latency = (time.time() - start_time) * 1000
-
-            logger.info({
-                "status": response.status_code,
-                "method": request.method,
-                "path": request.url.path,
-                "ip": client_ip,
-                "latency": f"{latency:.2f}ms"
-            })
+            logger.bind(
+                status=response.status_code,
+                method=request.method,
+                path=request.url.path,
+                ip=client_ip,
+                latency=(time.time() - start_time) * 1000
+            ).info("Request completed")
 
         return response

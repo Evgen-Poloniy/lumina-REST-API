@@ -1,3 +1,5 @@
+import time
+
 from loguru import logger
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from fastapi import Request, status, FastAPI
@@ -11,6 +13,8 @@ class APIKeyMiddleware(BaseHTTPMiddleware):
         self.api_key = api_key
 
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint):
+        start_time = time.time()
+
         public_paths = [
             "/",
             "/health",
@@ -31,14 +35,15 @@ class APIKeyMiddleware(BaseHTTPMiddleware):
             code = 'UNAUTHORIZED'
             message = 'Authorization header missing'
 
-            logger.warning({
-                "status": status_code,
-                "method": request.method,
-                "path": request.url.path,
-                "ip": request.client.host if request.client is not None else "unknown",
-                "code": code,
-                "message": message
-            })
+            logger.bind(
+                status=status_code,
+                method=request.method,
+                path=request.url.path,
+                ip=request.client.host if request.client is not None else "unknown",
+                latency=(time.time() - start_time) * 1000,
+                code=code,
+                message=message
+            ).warning("Client error")
 
             return error_response(
                 status_code,
@@ -53,14 +58,15 @@ class APIKeyMiddleware(BaseHTTPMiddleware):
             code = 'UNAUTHORIZED'
             message = 'Invalid Authorization format'
 
-            logger.warning({
-                "status": status_code,
-                "method": request.method,
-                "path": request.url.path,
-                "ip": request.client.host if request.client is not None else "unknown",
-                "code": code,
-                "message": message
-            })
+            logger.bind(
+                status=status_code,
+                method=request.method,
+                path=request.url.path,
+                ip=request.client.host if request.client is not None else "unknown",
+                latency=(time.time() - start_time) * 1000,
+                code=code,
+                message=message
+            ).warning("Client error")
 
             return error_response(
                 status.HTTP_401_UNAUTHORIZED,
@@ -75,14 +81,15 @@ class APIKeyMiddleware(BaseHTTPMiddleware):
             code = 'UNAUTHORIZED'
             message = 'Invalid API key'
 
-            logger.warning({
-                "status": status_code,
-                "method": request.method,
-                "path": request.url.path,
-                "ip": request.client.host if request.client is not None else "unknown",
-                "code": code,
-                "message": message
-            })
+            logger.bind(
+                status=status_code,
+                method=request.method,
+                path=request.url.path,
+                ip=request.client.host if request.client is not None else "unknown",
+                latency=(time.time() - start_time) * 1000,
+                code=code,
+                message=message
+            ).warning("Client error")
 
             return error_response(
                 status.HTTP_401_UNAUTHORIZED,
