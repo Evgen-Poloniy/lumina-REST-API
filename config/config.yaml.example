@@ -2,9 +2,11 @@ logger:
   level: info
   format: json
 
-llm_model:
+llm:
   device: 0
   model:
+
+storage:
   context: data/context.txt
 
 server:
