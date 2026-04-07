@@ -1,6 +1,6 @@
 import time
 
-from fastapi import Request
+from fastapi import Request, status
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 from loguru import logger
@@ -16,11 +16,20 @@ async def http_error_handler(request: Request, exc: HTTPException) -> JSONRespon
     code = 'HTTP_ERROR'
     message = str(exc)
 
+    if status_code == status.HTTP_404_NOT_FOUND:
+        code = 'NOT_FOUND'
+    elif status_code == status.HTTP_405_METHOD_NOT_ALLOWED:
+        code = 'METHOD_NOT_ALLOWED'
+    elif status_code == status.HTTP_500_INTERNAL_SERVER_ERROR:
+        code = 'SERVER_ERROR'
+    elif status_code == status.HTTP_501_NOT_IMPLEMENTED:
+        code = 'NOT_IMPLEMENTED'
+    elif status_code == status.HTTP_503_SERVICE_UNAVAILABLE:
+        code = 'SERVICE_UNAVAILABLE'
+    else:
+        code = 'UNKNOWN_ERROR'
 
     if status_code >= 400:
-        code = "CLIENT_ERROR"
-        message = f"client error: {message}"
-
         logger.bind(
             status=status_code,
             method=request.method,
@@ -30,25 +39,16 @@ async def http_error_handler(request: Request, exc: HTTPException) -> JSONRespon
             code=code,
             message=message
         ).warning("Client error")
-
-        return error_response(
-            status_code,
-            code,
-            message
-        )
     elif status_code >= 500:
-        code = "SERVER_ERROR"
-        message = f"Internal server error: {message}"
-
-    logger.bind(
-        status=status_code,
-        method=request.method,
-        path=request.url.path,
-        ip=request.client.host if request.client is not None else "unknown",
-        latency=(time.time() - start_time) * 1000,
-        code=code,
-        message=message
-    ).error("Server error")
+        logger.bind(
+            status=status_code,
+            method=request.method,
+            path=request.url.path,
+            ip=request.client.host if request.client is not None else "unknown",
+            latency=(time.time() - start_time) * 1000,
+            code=code,
+            message=message
+        ).error("Server error")
 
     return error_response(
         status_code,
