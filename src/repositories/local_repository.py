@@ -2,7 +2,7 @@ import os
 import aiofiles
 
 from src.errors.repository_error import RepositoryError
-from src.adapters.repositories.repository import ContextRepository
+from src.repositories.repository import ContextRepository
 
 
 class LocalRepository(ContextRepository):
