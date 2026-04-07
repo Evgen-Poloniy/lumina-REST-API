@@ -9,16 +9,16 @@ from src.errors.llm_error import LLMError
 from src.errors.repository_error import RepositoryError
 from src.errors.validation_error import ValidationError
 from src.logger.logger import setup_logger
-from src.middleware.logger import LoggingMiddleware
-from src.middleware.auth import APIKeyMiddleware
-from src.middleware.handlers.http_error import http_error_handler
-from src.middleware.handlers.llm_error import llm_error_handler
-from src.middleware.handlers.validation_error import validation_error_handler
-from src.adapters.llm_models.qa_model import QAModel
-from src.adapters.repositories.local_repository import LocalRepository
+from src.middlewares.logger import LoggingMiddleware
+from src.middlewares.auth import APIKeyMiddleware
+from src.middlewares.handlers.http_error import http_error_handler
+from src.middlewares.handlers.llm_error import llm_error_handler
+from src.middlewares.handlers.validation_error import validation_error_handler
+from src.llms.qa_model import QAModel
+from src.repositories.local_repository import LocalRepository
 from src.services.service import Service
-from src.api.v1.router import api_router
-from src.api.health import router
+from src.api.base_url.router import baseurl_router as baseurl
+from src.api.v1.router import v1_router as v1
 from src.core.config import Config
 from src.core.constant import CONFIG_PATH
 
@@ -72,8 +72,8 @@ async def app_lifespan(app: FastAPI):
     logger.info("Shutting down the server")
 
 app = FastAPI(lifespan=app_lifespan)
-app.include_router(api_router)
-app.include_router(router)
+app.include_router(baseurl)
+app.include_router(v1)
 app.add_middleware(APIKeyMiddleware, api_key=config.api_key)
 app.add_middleware(LoggingMiddleware)
 app.add_exception_handler(HTTPException, http_error_handler)

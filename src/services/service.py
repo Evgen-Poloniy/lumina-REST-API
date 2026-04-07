@@ -1,11 +1,11 @@
-from src.adapters.llm_models.llm_model import LLMModel
-from src.adapters.repositories.repository import ContextRepository
+from src.llms.llm import LLM
+from src.repositories.repository import ContextRepository
 
 # Business logic (service layer)
 class Service:
     def __init__(
             self,
-            model: LLMModel,
+            model: LLM,
             repository: ContextRepository,
         ):
         self.model = model
