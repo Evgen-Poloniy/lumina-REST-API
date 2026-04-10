@@ -28,9 +28,9 @@ class APIKeyMiddleware(BaseHTTPMiddleware):
         ):
             return await call_next(request)
 
-        auth_header = request.headers.get("Authorization")
+        token = request.headers.get("X-API-Key")
 
-        if not auth_header:
+        if not token:
             status_code = status.HTTP_401_UNAUTHORIZED
             code = 'UNAUTHORIZED'
             message = 'Authorization header missing'
@@ -50,31 +50,6 @@ class APIKeyMiddleware(BaseHTTPMiddleware):
                 code,
                 message
             )
-
-        parts = auth_header.split()
-
-        if len(parts) != 2 or parts[0] != "API-KEY":
-            status_code = status.HTTP_401_UNAUTHORIZED
-            code = 'UNAUTHORIZED'
-            message = 'Invalid Authorization format'
-
-            logger.bind(
-                status=status_code,
-                method=request.method,
-                path=request.url.path,
-                ip=request.client.host if request.client is not None else "unknown",
-                latency=(time.time() - start_time) * 1000,
-                code=code,
-                message=message
-            ).warning("Client error")
-
-            return error_response(
-                status.HTTP_401_UNAUTHORIZED,
-                code,
-                message
-            )
-
-        token = parts[1]
 
         if token != self.api_key:
             status_code = status.HTTP_401_UNAUTHORIZED
