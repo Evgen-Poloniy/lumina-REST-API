@@ -7,4 +7,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src ./src/
 
-CMD ["uvicorn", "src.main:app", "--no-access-log", "--host", $API_HOST, "--port", $API_PORT, "--workers", $WORKERS]
+CMD ["uvicorn", "src.main:app", "--no-access-log", "--host", "0.0.0.0", "--port", "5600", "--workers", "1"]
