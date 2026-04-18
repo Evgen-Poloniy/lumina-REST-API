@@ -1,0 +1,9 @@
+# Path to config.yaml
+
+CONFIG_PATH = "CONFIG_PATH"
+API_HOST = "API_HOST"
+API_PORT = "API_PORT"
+API_KEY = "API_KEY"
+
+JSON_FORMAT = "json"
+TEXT_FORMAT = "text"

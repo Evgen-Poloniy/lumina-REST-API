@@ -1,0 +1,14 @@
+logger:
+  level: info
+  format: json
+
+llm:
+  device: 0
+  model:
+
+storage:
+  context: data/context.txt
+
+server:
+  reload: false
+  timeout_graceful_shutdown: 5
