@@ -1,4 +1,5 @@
 import os
+import sys
 import uvicorn
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
@@ -27,14 +28,14 @@ config_path = os.getenv(CONFIG_PATH)
 if config_path is None:
     message = f'Missing env var "{CONFIG_PATH}"'
     logger.error(message)
-    raise ValidationError(message)
+    sys.exit(1)
 
 try:
     config = Config.load(config_path)
 except Exception as e:
     message = f'Error when loading config: {e}'
     logger.error(message)
-    raise ValidationError(message)
+    sys.exit(1)
 
 setup_logger(config.logger_config)
 
@@ -47,7 +48,7 @@ async def app_lifespan(app: FastAPI):
     except Exception as e:
         message = f'Error when loading the LLM: {e}'
         logger.error(message)
-        raise LLMError(message)
+        sys.exit(1)
 
     try:
         logger.info("Connection with the database")
@@ -56,7 +57,7 @@ async def app_lifespan(app: FastAPI):
     except Exception as e:
         message = f'Error when establishing connection with the database: {e}'
         logger.error(message)
-        raise RepositoryError(message)
+        sys.exit(1)
 
     service = Service(model, repository)
 
