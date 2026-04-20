@@ -5,7 +5,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 from loguru import logger
 
-from src.utils.error import error_response
+from utils.error import error_response
 
 
 # HTTP error handler

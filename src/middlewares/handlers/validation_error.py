@@ -5,7 +5,7 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from loguru import logger
 
-from src.utils.error import error_response
+from utils.error import error_response
 
 
 # Validation error handler

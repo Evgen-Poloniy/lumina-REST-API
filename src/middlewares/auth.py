@@ -4,7 +4,7 @@ from loguru import logger
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from fastapi import Request, status, FastAPI
 
-from src.utils.error import error_response
+from utils.error import error_response
 
 
 class APIKeyMiddleware(BaseHTTPMiddleware):

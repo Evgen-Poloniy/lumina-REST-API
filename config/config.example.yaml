@@ -1,6 +1,5 @@
 logger:
   level: info
-  format: json
 
 llm:
   device: 0

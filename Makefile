@@ -1,11 +1,10 @@
 all: run
 
 run:
-	uvicorn src.main:app --no-access-log --host localhost --port 5600 --workers 4
+	python src/main.py
 
 install:
 	pip install -r requirements.txt
-	pip install uvicorn
 
 build-image:
 	docker build -t lumina-rest-api-image .

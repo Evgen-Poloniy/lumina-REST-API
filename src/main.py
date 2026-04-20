@@ -1,26 +1,27 @@
 import os
+import uvicorn
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException
 from loguru import logger
 from contextlib import asynccontextmanager
 
-from src.errors.llm_error import LLMError
-from src.errors.repository_error import RepositoryError
-from src.errors.validation_error import ValidationError
-from src.logger.logger import setup_logger
-from src.middlewares.logger import LoggingMiddleware
-from src.middlewares.auth import APIKeyMiddleware
-from src.middlewares.handlers.http_error import http_error_handler
-from src.middlewares.handlers.llm_error import llm_error_handler
-from src.middlewares.handlers.validation_error import validation_error_handler
-from src.llms.qa_model import QAModel
-from src.repositories.local_repository import LocalRepository
-from src.services.service import Service
-from src.api.base_url.router import baseurl_router as baseurl
-from src.api.v1.router import v1_router as v1
-from src.core.config import Config
-from src.core.constant import CONFIG_PATH
+from errors.llm_error import LLMError
+from errors.repository_error import RepositoryError
+from errors.validation_error import ValidationError
+from logger.logger import setup_logger
+from middlewares.logger import LoggingMiddleware
+from middlewares.auth import APIKeyMiddleware
+from middlewares.handlers.http_error import http_error_handler
+from middlewares.handlers.llm_error import llm_error_handler
+from middlewares.handlers.validation_error import validation_error_handler
+from llms.qa_model import QAModel
+from repositories.local_repository import LocalRepository
+from services.service import Service
+from api.base_url.router import baseurl_router as baseurl
+from api.v1.router import v1_router as v1
+from core.config import Config
+from core.constant import CONFIG_PATH
 
 config_path = os.getenv(CONFIG_PATH)
 if config_path is None:
@@ -65,7 +66,7 @@ async def app_lifespan(app: FastAPI):
 
     app.state.api_key = config.api_key
 
-    logger.info("Starting the server")
+    logger.info(f"Starting the server on {config.api_host}:{config.api_port}")
 
     yield
 
@@ -79,3 +80,16 @@ app.add_middleware(LoggingMiddleware)
 app.add_exception_handler(HTTPException, http_error_handler)
 app.add_exception_handler(LLMError, llm_error_handler)
 app.add_exception_handler(RequestValidationError, validation_error_handler)
+
+if __name__ == "__main__":
+    uvicorn.run(
+        "main:app",
+        host=config.api_host,
+        port=config.api_port,
+        access_log=False,
+        log_config=None,
+        reload=config.server_config.reload,
+        timeout_graceful_shutdown=config.server_config.timeout_graceful_shutdown,
+        timeout_keep_alive=config.server_config.timeout_keep_alive,
+        workers=config.server_config.workers
+    )

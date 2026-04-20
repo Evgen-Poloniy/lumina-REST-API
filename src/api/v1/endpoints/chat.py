@@ -1,9 +1,9 @@
-from src.schemas.request import LLMRequest
-from src.services.service import Service
-from src.dependencies.dependencies import get_service
+from schemas.request import LLMRequest
+from services.service import Service
+from dependencies.dependencies import get_service
 
 from fastapi import APIRouter, Depends
-from src.utils.response import data_response
+from utils.response import data_response
 
 
 router = APIRouter()

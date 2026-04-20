@@ -1,5 +1,5 @@
-from src.llms.llm import LLM
-from src.repositories.repository import ContextRepository
+from llms.llm import LLM
+from repositories.repository import ContextRepository
 
 # Business logic (service layer)
 class Service:

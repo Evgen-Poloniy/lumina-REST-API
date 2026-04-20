@@ -1,6 +1,6 @@
 import sys
 from loguru import logger
-from src.core.config import LoggerConfig
+from core.config import LoggerConfig
 
 
 # Setup logger with required format and level
@@ -24,14 +24,8 @@ def setup_logger(config: LoggerConfig):
     else:
         level = "INFO"
 
-    if config.format == "text":
-        logger.add(
-            sys.stdout,
-            level=level
-        )
-    else:
-        logger.add(
-            sys.stdout,
-            level=level,
-            serialize=True
-        )
+    logger.add(
+        sys.stdout,
+        level=level,
+        serialize=True
+    )
