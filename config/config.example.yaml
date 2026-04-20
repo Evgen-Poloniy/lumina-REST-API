@@ -11,6 +11,6 @@ storage:
 
 server:
   reload: false
-  timeout_graceful_shutdown: 5
+  timeout_graceful_shutdown: 30
   timeout_keep_alive: 60
   workers: 1
