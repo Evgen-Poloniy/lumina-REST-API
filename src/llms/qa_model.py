@@ -1,8 +1,8 @@
 from transformers import pipeline
 
-from src.llms.llm import LLM
-from src.core.config import LLMConfig
-from src.errors.llm_error import LLMError
+from llms.llm import LLM
+from core.config import LLMConfig
+from errors.llm_error import LLMError
 
 class QAModel(LLM):
     def __init__(self, config: LLMConfig):

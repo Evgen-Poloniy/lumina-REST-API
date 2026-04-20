@@ -4,8 +4,8 @@ from fastapi import Request, status
 from fastapi.responses import JSONResponse
 from loguru import logger
 
-from src.errors.repository_error import RepositoryError
-from src.utils.error import error_response
+from errors.repository_error import RepositoryError
+from utils.error import error_response
 
 # LLM error handler
 async def repository_error_handler(request: Request, exc: RepositoryError) -> JSONResponse:

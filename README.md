@@ -52,12 +52,6 @@ curl -X POST http://localhost:8080/api/v1/chat \
 pip install -r requirements.txt
 ```
 
-then
-
-```bash
-pip install uvicorn
-```
-
 or
 
 ```bash
@@ -71,11 +65,12 @@ make install
 export CONFIG_PATH="config/config.yaml" \
   export API_HOST="localhost" \
   export API_PORT="8080" \
+  export API_KEY="12345"
 ```
 
 3) Run Lumina REST API:
 ```bash
-uvicorn src.main:app --no-access-log --host localhost --port 5600 --workers 2
+python src/main.py
 ```
 
 or
@@ -106,7 +101,7 @@ make build-image
 2) Run container
 ```bash
 docker run --name lumina-rest-api \
-  -v "$PWD/config:/lumina-rest-api/config" \
+  -v "$PWD/config:/app/config" \
   --env-file config/.env \
   -p 8080:8080 \
   lumina-rest-api-image
