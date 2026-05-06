@@ -1,0 +1,4 @@
+CONFIG_PATH = "CONFIG_PATH"
+
+JSON_FORMAT = "json"
+TEXT_FORMAT = "text"
